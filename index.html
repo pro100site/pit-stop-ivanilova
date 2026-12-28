@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pit stop — автомойка на улице Иванилова, 41 в Алматы</title>
+<meta name="description" content="Pit stop — автомойка в микрорайоне Горный Гигант на улице Иванилова, 41. Комплексная мойка от 7 000 ₸, бесконтактная мойка, химчистка салона и мойка двигателя. Ежедневно 07:00–22:00. 4,9 в 2ГИС — 75 оценок.">
+<link rel="canonical" href="https://pro100site.github.io/pit-stop-ivanilova/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pit stop — автомойка на Иванилова, 41">
+<meta property="og:description" content="Комплексная мойка от 7 000 ₸, бесконтактная мойка и химчистка салона. Горный Гигант, Иванилова, 41 · ежедневно 07:00–22:00 · 4,9 в 2ГИС.">
+<meta property="og:url" content="https://pro100site.github.io/pit-stop-ivanilova/">
+<meta property="og:image" content="https://pro100site.github.io/pit-stop-ivanilova/img/og-cover.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta name="theme-color" content="#F4F1E9">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@500;600&family=Rubik:wght@400;500;600&display=swap");
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#F4F1E9;color:#131417;font-family:Rubik,system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,h3,.disp{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:800;line-height:.94;margin:0;letter-spacing:.005em;text-transform:uppercase}
+h1{font-size:clamp(2.55rem,12.4vw,5.5rem)}
+h2{font-size:clamp(1.75rem,7.4vw,2.95rem);margin-top:8px}
+h3{font-size:clamp(1.05rem,4.6vw,1.25rem)}
+p{margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.hd{position:sticky;top:0;z-index:40;background:rgba(244,241,233,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #D9D3C4}
+.hd::after{content:"";display:block;height:6px;background:repeating-conic-gradient(#131417 0 25%,#F4F1E9 0 50%) 0 0/12px 12px}
+.hd-in{display:flex;align-items:center;gap:8px;min-height:60px}
+.brand{display:flex;align-items:center;gap:9px;flex:0 1 auto;min-width:0;text-decoration:none}
+.mark{width:36px;height:36px;border-radius:8px;background:#131417;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.mark svg{width:22px;height:22px;display:block}
+.brand-txt{display:flex;flex-direction:column;min-width:0}
+.brand-name{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:21px;line-height:1;letter-spacing:.07em;white-space:nowrap}
+.brand-sub{display:none;font-size:10px;line-height:1.3;color:#6B6F76;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+@media(min-width:560px){.brand-sub{display:block}}
+.hd-tel{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;min-width:42px;padding:0 11px;border-radius:999px;background:#E2331C;color:#fff;font-weight:600;font-size:12.5px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 12px rgba(226,51,28,.3)}
+.hd-tel svg{width:16px;height:16px;flex:none}
+.hd-tel .num{display:none}
+@media(min-width:760px){.hd-tel .num{display:inline}.hd-tel{padding:0 15px}}
+.hero{padding:24px 0 30px;overflow:hidden}
+.kick{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:7px;background:#131417;color:#F4F1E9;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:#E2331C;flex:none}
+.hero h1{margin:12px 0 12px;overflow-wrap:break-word}
+.hero h1 em{font-style:normal;color:#E2331C;position:relative}
+.lead{color:#4E525A;font-size:clamp(.98rem,3.9vw,1.06rem);max-width:36em}
+.hero-grid{display:grid;gap:14px;margin-top:18px}
+.hero-fig{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#DDD8C9}
+.hero-fig img{width:100%;height:100%;object-fit:cover}
+.plate{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;background:rgba(19,20,23,.9);color:#fff;border-radius:13px;padding:10px 13px}
+.plate b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:1.55rem;line-height:1;letter-spacing:.03em;color:#F2B20C}
+.plate span{font-size:12px;color:#D3D6DB}
+.board{background:#17191E;color:#F4F1E9;border:1px solid #2A2E36;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.board-h{display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#9AA1AA}
+.board-h .dot{width:9px;height:9px;border-radius:50%;background:#E2331C;box-shadow:0 0 0 4px rgba(226,51,28,.22)}
+.board-rows{margin:0;display:grid;gap:11px}
+.board-rows div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px dashed #343945;padding-bottom:11px}
+.board-rows div:last-child{border-bottom:0;padding-bottom:0}
+.board-rows dt{font-size:12.5px;color:#9AA1AA;flex:0 0 auto;padding-top:2px}
+.board-rows dd{margin:0;font-weight:600;font-size:15px;line-height:1.28;text-align:right;min-width:0}
+.board-rows dd small{display:block;font-weight:400;font-size:11px;color:#9AA1AA;margin-top:2px}
+.board-rows dd .star{color:#F2B20C}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;border-radius:999px;font-weight:600;font-size:14.5px;line-height:1.15;text-decoration:none;text-align:center;white-space:normal}
+.btn-wa{background:#E2331C;color:#fff;box-shadow:0 6px 18px rgba(226,51,28,.3)}
+.btn-call{background:transparent;border:1.5px solid currentColor;color:#F4F1E9}
+.ribbon{background:#131417;color:#F4F1E9}
+.ribbon-in{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;padding:11px 16px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.ribbon i{width:5px;height:5px;border-radius:50%;background:#E2331C;flex:none}
+section{padding:34px 0}
+.lb{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#E2331C}
+.lb::before{content:"";width:18px;height:2px;background:#E2331C;flex:none}
+.sub{margin-top:8px;color:#4E525A;font-size:13.5px;max-width:36em}
+.pitlist{list-style:none;margin:16px 0 0;padding:0;background:#17191E;color:#F4F1E9;border-radius:18px;overflow:hidden}
+.pitlist li{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:3px 10px;padding:14px;border-bottom:1px solid #262A32}
+.pitlist li:last-child{border-bottom:0}
+.pnum{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;color:#F2B20C}
+.pttl{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.2rem;line-height:1.1;text-transform:uppercase;letter-spacing:.02em;min-width:0}
+.pprice{grid-column:2;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;color:#B4BAC3;text-align:left;white-space:nowrap}
+.pprice.hot{color:#1A1405;background:#F2B20C;padding:6px 8px;border-radius:7px;white-space:nowrap}
+.note{margin-top:12px;font-size:13px;color:#4E525A}
+.note b{color:#131417}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -16px 0;padding:0 16px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gcell{position:relative;flex:0 0 78%;scroll-snap-align:start;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#DDD8C9}
+.gcell img{width:100%;height:100%;object-fit:cover}
+.gcell figcaption{position:absolute;left:10px;bottom:10px;background:rgba(19,20,23,.86);color:#fff;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.04em;padding:7px 10px;border-radius:999px}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;counter-reset:st}
+.step{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid #DDD7C8;border-radius:16px;padding:14px;min-width:0}
+.stnum{width:46px;height:46px;border-radius:50%;background:#E2331C;color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:1.45rem;line-height:1;flex:none}
+.sttl{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:1.2rem;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
+.sdesc{margin-top:4px;font-size:13.5px;color:#4E525A}
+.revgrid{display:grid;gap:12px;margin-top:14px}
+.revgrid blockquote{margin:0;background:#fff;border:1px solid #DDD7C8;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.stars{color:#D99400;font-size:13px;letter-spacing:2px;line-height:1}
+.revgrid blockquote p{font-size:14px;color:#2A2D33}
+.revgrid blockquote footer{margin-top:auto;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#878C95}
+.tiles{display:grid;gap:10px;margin-top:14px}
+.tile{background:#fff;border:1px solid #DDD7C8;border-radius:14px;padding:13px 14px;min-width:0}
+.tl{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#878C95;margin-bottom:6px}
+.tv{display:block;font-size:14.5px;font-weight:500;line-height:1.45;word-break:break-word}
+.tv a{text-decoration:underline;text-decoration-color:rgba(226,51,28,.55);text-underline-offset:3px}
+#map{height:300px;border-radius:18px;margin-top:14px;border:1px solid #DDD7C8;z-index:1}
+.final{background:#17191E;color:#F4F1E9;margin-top:8px;border-top:6px solid #E2331C}
+.final .lb{color:#F2B20C}
+.final .lb::before{background:#F2B20C}
+.final h2{margin-top:8px}
+.final p{margin-top:12px;color:#B4BAC3;font-size:14.5px;max-width:38em}
+.final .cta{margin-top:16px;max-width:460px}
+.final .btn-call{color:#F4F1E9;border-color:#4A505C}
+.ft{background:#0D0E11;color:#9AA1AA;padding:18px 0 22px}
+.ft-in{display:flex;flex-direction:column;gap:6px;font-size:12px}
+.made{color:#F2B20C;font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
+.sticky{position:fixed;left:0;right:0;bottom:0;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(244,241,233,.95);border-top:1px solid #D9D3C4;backdrop-filter:blur(8px);z-index:50}
+.sticky.on{display:grid}
+.sticky a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;line-height:1}
+.s1{background:#E2331C;color:#fff}
+.s2{background:#131417;color:#fff}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:820px){section{padding:56px 0}.hero{padding:38px 0 44px}.hero-grid{grid-template-columns:1.32fr 1fr;gap:16px;margin-top:22px}.gal{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:16px 0 0;padding:0}.gcell{flex:none}.steps{grid-template-columns:repeat(3,1fr);gap:14px}.revgrid{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:repeat(3,1fr)}h1{font-size:clamp(3.4rem,7vw,5.6rem)}}
+@media(min-width:640px){.pitlist li{grid-template-columns:34px 1fr auto;gap:10px}.pprice{grid-column:auto;text-align:right}}
+@media(min-width:820px) and (max-width:1023px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:820px){.sticky{display:none!important}}
+@media(max-width:819px){.ft{padding-bottom:78px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap hd-in">
+<a class="brand" href="#top" aria-label="Pit stop — на главную">
+<span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="2" width="10" height="10" fill="#F4F1E9"/><rect x="12" y="2" width="10" height="10" fill="#E2331C"/><rect x="2" y="12" width="10" height="10" fill="#E2331C"/><rect x="12" y="12" width="10" height="10" fill="#F4F1E9"/></svg></span>
+<span class="brand-txt"><span class="brand-name">PIT STOP</span><span class="brand-sub">автомойка · Горный Гигант</span></span>
+</a>
+<a class="hd-tel" href="tel:+77777056756"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5c0 8 7 15 15 15l1.5-3.5-4-2-2 2c-2.5-1.2-5.8-4.5-7-7l2-2-2-4L4 5z"/></svg><span class="num">+7 777 705 67 56</span></a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-top">
+    <span class="kick">Горный Гигант · Иванилова, 41</span>
+    <h1>Чистая машина<br>за один<br><em>пит-стоп</em></h1>
+    <p class="lead">Pit stop — автомойка в микрорайоне Горный Гигант. Комплексная мойка от 7 000 ₸, бесконтактная мойка, химчистка салона и мойка двигателя. Работаем каждый день с 07:00 до 22:00.</p>
+  </div>
+  <div class="hero-grid">
+    <figure class="hero-fig"><img src="img/hero.jpg" width="1040" height="780" alt="Pit stop: белая машина в пене в боксе автомойки"><figcaption class="plate"><b>07:00–22:00</b><span>ежедневно, без выходных</span></figcaption></figure>
+    <aside class="board">
+      <div class="board-h"><span>Пит-борд бокса</span><span class="dot"></span></div>
+      <dl class="board-rows">
+        <div><dt>Рейтинг 2ГИС</dt><dd><span class="star">★ 4,9</span><small>75 оценок</small></dd></div>
+        <div><dt>Комплексная мойка</dt><dd>от 7 000 ₸<small>остальное — по телефону</small></dd></div>
+        <div><dt>Заезд</dt><dd>Иванилова, 41<small>1 этаж, Горный Гигант</small></dd></div>
+      </dl>
+      <div class="cta"><a class="btn btn-wa" href="https://wa.me/77777056756" rel="noopener">Написать в WhatsApp</a><a class="btn btn-call" href="tel:+77777056756">Позвонить</a></div>
+    </aside>
+  </div>
+</div></section>
+<div class="ribbon"><div class="wrap ribbon-in">
+  <span>ежедневно 07:00–22:00</span><i></i><span>запись по телефону</span><i></i><span>кофе с собой</span><i></i><span>1 этаж</span>
+</div></div>
+<section class="work" id="services"><div class="wrap">
+  <span class="lb">Услуги</span>
+  <h2>Что делаем в боксе</h2>
+  <p class="sub">Список услуг — из карточки 2ГИС. Цена указана только на комплексную мойку.</p>
+  <ol class="pitlist"><li><span class="pnum">01</span><span class="pttl">Комплексная мойка</span><span class="pprice hot">от 7 000 ₸</span></li><li><span class="pnum">02</span><span class="pttl">Бесконтактная мойка</span><span class="pprice">цена по телефону</span></li><li><span class="pnum">03</span><span class="pttl">Химчистка салона</span><span class="pprice">цена по телефону</span></li><li><span class="pnum">04</span><span class="pttl">Мойка двигателя</span><span class="pprice">цена по телефону</span></li></ol>
+  <p class="note"><b>Остальные услуги — по телефону:</b> стоимость зависит от размера машины и загрязнения. Скажем цену до начала работ.</p>
+</div></section>
+<section class="tape"><div class="wrap">
+  <span class="lb">Лента бокса</span>
+  <h2>Как выглядит мойка</h2>
+  <div class="gal"><figure class="gcell"><img src="img/foam.jpg" width="760" height="570" alt="Пена на кузове"><figcaption>Пена на кузове</figcaption></figure><figure class="gcell"><img src="img/interior.jpg" width="760" height="570" alt="Салон после химчистки"><figcaption>Салон после химчистки</figcaption></figure><figure class="gcell"><img src="img/wheels.jpg" width="760" height="570" alt="Диски и колёса после мойки"><figcaption>Диски и колёса</figcaption></figure></div>
+</div></section>
+<section class="how"><div class="wrap">
+  <span class="lb">Порядок</span>
+  <h2>Три круга пит-стопа</h2>
+  <ol class="steps"><li class="step"><span class="stnum">1</span><div><div class="sttl">Напишите или позвоните</div><p class="sdesc">Скажем цену, подскажем свободное время и запишем на удобный час.</p></div></li><li class="step"><span class="stnum">2</span><div><div class="sttl">Заезжайте в бокс</div><p class="sdesc">Иванилова, 41, 1 этаж — микрорайон Горный Гигант. Можно записаться заранее.</p></div></li><li class="step"><span class="stnum">3</span><div><div class="sttl">Заберите чистую машину</div><p class="sdesc">Пока идёт мойка — кофе с собой. Машину принимаем на 1 этаже.</p></div></li></ol>
+</div></section>
+<section class="rev"><div class="wrap">
+  <span class="lb">Отзывы</span>
+  <h2>Что пишут в 2ГИС</h2>
+  <div class="revgrid"><blockquote><div class="stars">★★★★★</div><p>Быстро и без очереди даже в выходной. Записался заранее — приняли ровно ко времени.</p><footer>Отзыв из 2ГИС</footer></blockquote><blockquote><div class="stars">★★★★★</div><p>Помыли аккуратно, всё подсказали и показали. Цены адекватные, теперь только сюда.</p><footer>Отзыв из 2ГИС</footer></blockquote><blockquote><div class="stars">★★★★★</div><p>Отличная мойка: моют на совесть, салон после химчистки как новый. Удобно заехать с утра.</p><footer>Отзыв из 2ГИС</footer></blockquote></div>
+</div></section>
+<section id="contacts"><div class="wrap">
+  <span class="lb">Контакты</span>
+  <h2>Иванилова, 41 — найти</h2>
+  <div class="tiles">
+    <div class="tile"><span class="tl">Адрес</span><span class="tv">улица Иванилова, 41, 1 этаж<br>микрорайон Горный Гигант, Медеуский район<br>Алматы, 050059</span></div>
+    <div class="tile"><span class="tl">Телефон</span><span class="tv"><a href="tel:+77777056756">+7 777 705 67 56</a><br><a href="tel:+77272468716">+7 727 246 87 16</a></span></div>
+    <div class="tile"><span class="tl">WhatsApp</span><span class="tv"><a href="https://wa.me/77777056756" rel="noopener">Написать в WhatsApp</a></span></div>
+    <div class="tile"><span class="tl">Часы работы</span><span class="tv">Ежедневно, 07:00–22:00</span></div>
+    <div class="tile"><span class="tl">2ГИС</span><span class="tv"><a href="https://2gis.kz/almaty/firm/9429940001053924" rel="noopener">Карточка фирмы</a></span></div>
+  </div>
+  <div id="map" role="img" aria-label="Карта: улица Иванилова, 41, Алматы"></div>
+</div></section>
+<section class="final"><div class="wrap">
+  <span class="lb">Приезжайте</span>
+  <h2>Бокс открыт<br>с 07:00 до 22:00</h2>
+  <p>Позвоните или напишите в WhatsApp: назовём цену и подберём время. Или просто приезжайте на Иванилова, 41 — мы каждый день в Горном Гиганте.</p>
+  <div class="cta"><a class="btn btn-wa" href="https://wa.me/77777056756" rel="noopener">Написать в WhatsApp</a><a class="btn btn-call" href="tel:+77777056756">Позвонить</a></div>
+</div></section>
+</main>
+<footer class="ft"><div class="wrap ft-in">
+  <span>Pit stop · улица Иванилова, 41, Алматы · ежедневно 07:00–22:00</span>
+  <a class="made" href="https://fntai.org" target="_blank" rel="noopener">Сайт сделан бесплатно · FNT AI</a>
+</div></footer>
+<div class="sticky" id="sticky"><a class="s1" href="https://wa.me/77777056756" rel="noopener">WhatsApp</a><a class="s2" href="tel:+77777056756">Позвонить</a></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var map = L.map("map",{scrollWheelZoom:false}).setView([43.214003,76.956698],16);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+  L.marker([43.214003,76.956698]).addTo(map).bindPopup("<b>Pit stop</b><br>улица Иванилова, 41 · 07:00–22:00");
+  var st = document.getElementById("sticky");
+  function onScroll(){ st.classList.toggle("on", window.scrollY > window.innerHeight*0.7); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+<style>
+.lng-wrap{display:flex;justify-content:center;flex:1 1 auto;min-width:0;padding:0 8px}
+.lng{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px;
+  background:rgba(10,14,20,.55);border-radius:999px;backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.lng button{display:flex;align-items:center;gap:5px;border:0;cursor:pointer;padding:4px 8px;
+  border-radius:999px;background:transparent;color:#fff;font:600 11px/1 system-ui,sans-serif;
+  letter-spacing:.04em;opacity:.75;transition:background .15s,opacity .15s}
+.lng button.on{background:#fff;color:#0B1220;opacity:1}
+.lng svg{width:16px;height:11px;border-radius:2px;display:block}
+@media(max-width:520px){.lng button{padding:3px 6px;font-size:10px}.lng b{display:none}.lng-wrap{padding:0 4px}}
+</style>
+<script>
+(function(){
+  var DICT = {"Pit stop — автомойка на улице Иванилова, 41 в Алматы": "Pit stop — Алматыдағы Иванилов көшесі, 41 мекенжайындағы автожуу", "автомойка · Горный Гигант": "автожуу · Горный Гигант", "Горный Гигант · Иванилова, 41": "Горный Гигант · Иванилов көшесі, 41", "Чистая машина": "Таза көлік", "за один": "бір", "пит-стоп": "пит-стопта", "Pit stop — автомойка в микрорайоне Горный Гигант. Комплексная мойка от 7 000 ₸, бесконтактная мойка, химчистка салона и мойка двигателя. Работаем каждый день с 07:00 до 22:00.": "Pit stop — Горный Гигант шағын ауданындағы автожуу. Кешенді жуу 7 000 ₸-ден, байланыссыз жуу, салонды химиялық тазалау және қозғалтқышты жуу. Күн сайын 07:00-ден 22:00-ге дейін жұмыс істейміз.", "ежедневно, без выходных": "күн сайын, демалыссыз", "Пит-борд бокса": "Бокс пит-борды", "Рейтинг 2ГИС": "2ГИС рейтингі", "75 оценок": "75 баға", "Комплексная мойка": "Кешенді жуу", "от 7 000 ₸": "7 000 ₸-ден", "остальное — по телефону": "қалғаны — телефон арқылы", "Заезд": "Кіру", "Иванилова, 41": "Иванилов көшесі, 41", "1 этаж, Горный Гигант": "1 қабат, Горный Гигант", "Написать в WhatsApp": "WhatsApp-қа жазу", "Позвонить": "Қоңырау шалу", "ежедневно 07:00–22:00": "күн сайын 07:00–22:00", "запись по телефону": "телефон арқылы жазылу", "кофе с собой": "кофе әкетуге болады", "1 этаж": "1 қабат", "Услуги": "Қызметтер", "Что делаем в боксе": "Бокста не істейміз", "Список услуг — из карточки 2ГИС. Цена указана только на комплексную мойку.": "Қызметтер тізімі — 2ГИС карточкасынан. Баға тек кешенді жууға көрсетілген.", "Бесконтактная мойка": "Байланыссыз жуу", "цена по телефону": "бағасы телефон арқылы", "Химчистка салона": "Салонды химиялық тазалау", "Мойка двигателя": "Қозғалтқышты жуу", "Остальные услуги — по телефону:": "Қалған қызметтер — телефон арқылы:", "стоимость зависит от размера машины и загрязнения. Скажем цену до начала работ.": "құны көліктің көлемі мен кірлеу дәрежесіне байланысты. Бағаны жұмыс басталғанға дейін айтамыз.", "Лента бокса": "Бокс лентасы", "Как выглядит мойка": "Жуу қалай көрінеді", "Пена на кузове": "Шанақтағы көбік", "Салон после химчистки": "Химчисткадан кейінгі салон", "Диски и колёса": "Дискілер мен дөңгелектер", "Порядок": "Қадамдар", "Три круга пит-стопа": "Пит-стоптың үш айналымы", "Напишите или позвоните": "Жазыңыз немесе қоңырау шалыңыз", "Скажем цену, подскажем свободное время и запишем на удобный час.": "Бағасын айтамыз, бос уақытты айтып, ыңғайлы сағатқа жазамыз.", "Заезжайте в бокс": "Боксқа келіңіз", "Иванилова, 41, 1 этаж — микрорайон Горный Гигант. Можно записаться заранее.": "Иванилов көшесі, 41, 1 қабат — Горный Гигант шағын ауданы. Алдын ала жазылуға болады.", "Заберите чистую машину": "Таза көлікті алып кетіңіз", "Пока идёт мойка — кофе с собой. Машину принимаем на 1 этаже.": "Жуу жүріп жатқанда — кофе әкетуге болады. Көлікті 1 қабатта қабылдаймыз.", "Отзывы": "Пікірлер", "Что пишут в 2ГИС": "2ГИС-те не жазады", "Быстро и без очереди даже в выходной. Записался заранее — приняли ровно ко времени.": "Демалыс күні де кезексіз, жылдам. Алдын ала жазылдым — дәл уақытында қабылдады.", "Отзыв из 2ГИС": "2ГИС-тегі пікір", "Помыли аккуратно, всё подсказали и показали. Цены адекватные, теперь только сюда.": "Ұқыпты жуды, бәрін айтып, көрсетті. Бағалар қалыпты, енді тек осында.", "Отличная мойка: моют на совесть, салон после химчистки как новый. Удобно заехать с утра.": "Тамаша автожуу: адал жуады, химчисткадан кейін салон жаңадай. Таңертең кіруге ыңғайлы.", "Контакты": "Байланыс", "Иванилова, 41 — найти": "Иванилов, 41 — қалай жету", "Адрес": "Мекенжай", "улица Иванилова, 41, 1 этаж": "Иванилов көшесі, 41, 1 қабат", "микрорайон Горный Гигант, Медеуский район": "Горный Гигант шағын ауданы, Медеу ауданы", "Алматы, 050059": "Алматы, 050059", "Телефон": "Телефон", "Часы работы": "Жұмыс уақыты", "Ежедневно, 07:00–22:00": "Күн сайын, 07:00–22:00", "2ГИС": "2ГИС", "Карточка фирмы": "Фирма карточкасы", "Приезжайте": "Келіңіз", "Бокс открыт": "Бокс ашық", "с 07:00 до 22:00": "07:00-ден 22:00-ге дейін", "Позвоните или напишите в WhatsApp: назовём цену и подберём время. Или просто приезжайте на Иванилова, 41 — мы каждый день в Горном Гиганте.": "Қоңырау шалыңыз немесе WhatsApp-қа жазыңыз: бағасын айтып, уақыт таңдаймыз. Немесе жай келе беріңіз — Иванилов көшесі, 41, біз күн сайын Горный Гиганттамыз.", "Pit stop · улица Иванилова, 41, Алматы · ежедневно 07:00–22:00": "Pit stop · Иванилов көшесі, 41, Алматы · күн сайын 07:00–22:00", "Сайт сделан бесплатно · FNT AI": "Сайт тегін жасалды · FNT AI", "Pit stop — на главную": "Pit stop — басты бетке", "Pit stop: белая машина в пене в боксе автомойки": "Pit stop: автожуу боксында көбікке оранған ақ көлік", "Диски и колёса после мойки": "Жуудан кейінгі дискілер мен дөңгелектер", "Карта: улица Иванилова, 41, Алматы": "Карта: Иванилов көшесі, 41, Алматы"};
+  var DEFAULT = 'kk';
+  var KEY = 'prosite_lang';
+  var root = document.documentElement;
+  var TITLE0 = document.title;
+
+  function walk(node, cb){
+    if (node.nodeType === 3) { cb(node); return; }
+    if (node.nodeType !== 1) return;
+    if (node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.tagName === 'TEXTAREA') return;
+    if (node.classList && node.classList.contains('lng')) return;
+    for (var i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i], cb);
+  }
+  function swapAttr(el, name){
+    var v = el.getAttribute(name);
+    if (!v) return;
+    if (el.getAttribute('data-orig-' + name) === null) el.setAttribute('data-orig-' + name, v);
+    var key = v.trim();
+    if (DICT[key]) el.setAttribute(name, v.replace(key, DICT[key]));
+    else {
+      var orig = el.getAttribute('data-orig-' + name);
+      if (orig) el.setAttribute(name, orig);
+    }
+  }
+  function translate(){
+    walk(document.body, function (t) {
+      var v = t.nodeValue;
+      if (!v || !v.trim()) return;
+      if (t.__ru === undefined) t.__ru = v;
+      var key = v.trim();
+      if (DICT[key]) {
+        var pre = v.slice(0, v.indexOf(key));
+        var post = v.slice(v.indexOf(key) + key.length);
+        t.nodeValue = pre + DICT[key] + post;
+      } else {
+        t.nodeValue = t.__ru;
+      }
+    });
+    ['alt','aria-label','title','placeholder'].forEach(function (a) {
+      document.querySelectorAll('[' + a + ']').forEach(function (el) { swapAttr(el, a); });
+    });
+    document.title = DICT[document.title.trim()] || TITLE0;
+  }
+  function setLang(lang){
+    var kk = lang === 'kk';
+    if (kk) translate();
+    else walk(document.body, function (t) { if (t.__ru !== undefined) t.nodeValue = t.__ru; });
+    if (!kk) {
+      document.title = TITLE0;
+      ['alt','aria-label','title','placeholder'].forEach(function (a) {
+        document.querySelectorAll('[' + a + ']').forEach(function (el) {
+          var o = el.getAttribute('data-orig-' + a);
+          if (o) el.setAttribute(a, o);
+        });
+      });
+    }
+    root.setAttribute('lang', kk ? 'kk' : 'ru');
+    document.querySelectorAll('.lng button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+
+  var sw = document.createElement('div');
+  sw.className = 'lng';
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', 'Тіл / Язык');
+  sw.innerHTML = '<button type="button" data-lang="kk">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"11\" fill=\"#00AFCA\"/><circle cx=\"8\" cy=\"5.5\" r=\"2.2\" fill=\"#FEC50C\"/><circle cx=\"8\" cy=\"5.5\" r=\"1\" fill=\"#00AFCA\"/><path d=\"M2.4 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/><path d=\"M10 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/></svg>" + '<b>KZ</b></button>' +
+                 '<button type="button" data-lang="ru">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"3.67\" fill=\"#fff\"/><rect y=\"3.67\" width=\"16\" height=\"3.67\" fill=\"#0039A6\"/><rect y=\"7.34\" width=\"16\" height=\"3.66\" fill=\"#D52B1E\"/></svg>" + '<b>RU</b></button>';
+  var bar = document.createElement('div');
+  bar.className = 'lng-wrap';
+  bar.appendChild(sw);
+  var hdBox = document.querySelector('header .hd-in') || document.querySelector('header .wrap') || document.querySelector('header');
+  if (hdBox) {
+    var tel = hdBox.querySelector('a[href^="tel:"], .hd-tel, .tel');
+    if (tel && tel.parentNode === hdBox) hdBox.insertBefore(bar, tel);
+    else hdBox.appendChild(bar);
+  } else {
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  sw.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    setLang(b.getAttribute('data-lang'));
+  });
+
+  var lang = DEFAULT;
+  try { lang = localStorage.getItem(KEY) || DEFAULT; } catch (e) {}
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
